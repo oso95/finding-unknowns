@@ -1,0 +1,8 @@
+# Local tooling / session state — never commit
+.gstack/
+
+# Stray media / scratch
+*.mov
+
+# OS cruft
+.DS_Store
