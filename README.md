@@ -89,27 +89,19 @@ finding-unknowns/
 
 ## Evaluation
 
-The skill was tested against its own thesis: does giving a model this skill measurably close the map–territory gap? Five scenarios, one per technique cluster, were each run **with the skill and without it (baseline)**, on **two different models** — Claude Fable 5 and Claude Sonnet 5 — since a skill meant to be reused broadly shouldn't be validated only on the model that wrote it. Each output was graded **blind** (relabeled Response A/B) against a fixed 4-point rubric, and **cross-model** — Fable's outputs were graded by Sonnet, Sonnet's by Fable — so no arm is judged by its own model. 20 runs, 40 outputs, 160 rubric checks.
+Five scenarios (one per technique cluster) were run **with and without the skill**, on **two models** (Fable 5 and Sonnet 5), each output graded **blind and cross-model** — Fable's work judged by Sonnet and vice-versa — against a fixed 4-point rubric.
 
-**Headline: rubric pass rate rose from 26/40 (65%) baseline to 40/40 (100%) with the skill, and the skill never lowered a score on any scenario.**
+**Rubric pass rate: 65% baseline → 100% with the skill, and it never lowered a score.** (`base → skill`, per model)
 
-| Scenario | Dominant unknown → technique | Fable base → skill | Sonnet base → skill |
+| Scenario | Technique | Fable | Sonnet |
 |---|---|:---:|:---:|
-| Signups dashboard, "no visual taste" | unknown knowns → **brainstorm & prototype** | 0/4 → **4/4** | 1/4 → **4/4** |
-| "Color grade my washed-out demo" | unknown unknowns → **blindspot pass** | 4/4 → 4/4 | 4/4 → 4/4 |
-| Add Google login to unfamiliar auth | unknown unknowns → **blindspot + interview** | 4/4 → 4/4 | 4/4 → 4/4 |
-| Rate-limit the API, user going AFK | in-flight → **plan + implementation notes** | 1/4 → **4/4** | 4/4 → 4/4 |
-| Understand a teammate's refactor | comprehension → **quiz** | 2/4 → **4/4** | 2/4 → **4/4** |
+| Dashboard, "no visual taste" | brainstorm & prototype | 0→4 | 1→4 |
+| Color-grade a washed-out demo | blindspot pass | 4→4 | 4→4 |
+| Google login in unfamiliar auth | blindspot + interview | 4→4 | 4→4 |
+| Rate-limit an API, user AFK | plan + notes | 1→4 | 4→4 |
+| Understand a teammate's refactor | quiz | 2→4 | 2→4 |
 
-**What moved, and what didn't — the honest read:**
-
-- **Where the skill clearly helped** was the *artifact-producing* techniques that models don't do spontaneously. Baselines built a single dashboard instead of divergent directions to react to; found the bugs in the teammate's diff but never *quizzed the user* to confirm they understood it; shipped working rate-limiting but skipped the plan and the decisions log the absent user needed. The skill turned each of these into the behavior the situation called for.
-- **Where it was a wash** was the two scenarios (color grading, Google login) where the baseline models already did the right thing — they taught the domain and surfaced the decisions without prompting. The skill held the line at 4/4 but added no measurable points. That's expected: capable models already have good instincts on familiar patterns; the skill earns its keep on the phases they skip.
-- **The cross-model split was itself a finding.** On the AFK rate-limiting task, Fable's baseline scored 1/4 while Sonnet's baseline scored 4/4 — Sonnet happened to produce a careful handoff unprompted; Fable just "got it done." A single-model eval would have reported the wrong effect size. The skill brought *both* to 4/4, i.e. it raised the floor regardless of which model's instincts fired.
-
-**Cost.** With the skill, Fable spent ~23% more output tokens (80k vs 65k avg) for the extra artifacts; on Sonnet the two conditions were within noise (104k vs 109k). Wall-clock was comparable in both arms. The skill buys reactable artifacts and surfaced decisions for a modest, scenario-dependent token premium — cheap next to the rework a wrong guess causes.
-
-**Caveats.** One run per cell (n=1), so per-scenario numbers carry real variance and this is a directional pilot, not a powered study. The rubric rewards *process* (did it surface the unknown?), not final polish. The two null scenarios show the skill is not a universal uplift — as designed, it does nothing on well-specified tasks and concentrates its value where unknowns actually bite.
+The lift comes from the artifact-producing techniques models skip on their own — divergent prototypes to react to, a decisions log for an absent user, quizzing the user on a diff. The `4→4` rows are honest nulls: on familiar patterns the models already did the right thing unprompted. Small pilot (n=1 per cell), scoring process over polish.
 
 ## Credits
 
