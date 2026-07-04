@@ -32,21 +32,26 @@ The skill triggers on the *signals* of unknowns ("I don't know this codebase", "
 
 ## Install
 
-**Claude Code** (personal, all projects):
+**Claude Code (plugin marketplace — recommended):**
 
-```bash
-git clone https://github.com/oso95/finding-unknowns ~/.claude/skills/finding-unknowns
+```
+/plugin marketplace add oso95/finding-unknowns
+/plugin install finding-unknowns@finding-unknowns
 ```
 
-**Claude Code** (single project):
+The first command registers this repo as a marketplace; the second installs the skill. Pull later updates with `/plugin marketplace update finding-unknowns`.
+
+**Manual install** (Claude Code without plugins): the skill is plain markdown under `skills/finding-unknowns/`. Copy that one directory into your skills folder:
 
 ```bash
-git clone https://github.com/oso95/finding-unknowns .claude/skills/finding-unknowns
+git clone https://github.com/oso95/finding-unknowns /tmp/finding-unknowns
+cp -r /tmp/finding-unknowns/skills/finding-unknowns ~/.claude/skills/     # all projects
+# or: cp -r /tmp/finding-unknowns/skills/finding-unknowns .claude/skills/  # single project
 ```
 
-**claude.ai / Claude Desktop**: zip this directory and upload it as a skill in Settings → Capabilities.
+**claude.ai / Claude Desktop**: zip the `skills/finding-unknowns/` directory and upload it as a skill in Settings → Capabilities.
 
-**Other agents** (Codex, Cursor, etc.): the skill is plain markdown with no Claude-specific dependencies. Point your agent at `SKILL.md` — e.g. add a line to `AGENTS.md`: *"When a task is ambiguous, high-stakes, or in territory I don't know, follow `path/to/finding-unknowns/SKILL.md`."*
+**Other agents** (Codex, Cursor, etc.): plain markdown, no Claude-specific dependencies. Point your agent at `skills/finding-unknowns/SKILL.md` — e.g. add a line to `AGENTS.md`: *"When a task is ambiguous, high-stakes, or in territory I don't know, follow `skills/finding-unknowns/SKILL.md`."*
 
 ## Use
 
@@ -65,16 +70,21 @@ Let it trigger on its own, or invoke techniques by name:
 
 ```
 finding-unknowns/
-├── SKILL.md                # framework + routing table (what loads when the skill triggers)
-└── references/             # one playbook per technique (loaded only when routed to)
-    ├── blindspot-pass.md
-    ├── brainstorm-prototype.md
-    ├── interview.md
-    ├── reference-code.md
-    ├── implementation-plan.md
-    ├── implementation-notes.md
-    ├── pitch-explainer.md
-    └── quiz.md
+├── .claude-plugin/
+│   ├── marketplace.json        # registers the repo as an installable marketplace
+│   └── plugin.json             # the plugin manifest
+└── skills/
+    └── finding-unknowns/
+        ├── SKILL.md            # framework + routing table (loads when the skill triggers)
+        └── references/         # one playbook per technique (loaded only when routed to)
+            ├── blindspot-pass.md
+            ├── brainstorm-prototype.md
+            ├── interview.md
+            ├── reference-code.md
+            ├── implementation-plan.md
+            ├── implementation-notes.md
+            ├── pitch-explainer.md
+            └── quiz.md
 ```
 
 ## Evaluation

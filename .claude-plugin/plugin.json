@@ -1,0 +1,13 @@
+{
+  "name": "finding-unknowns",
+  "version": "1.0.0",
+  "description": "A collaboration framework for closing the map–territory gap. Detects ambiguous, high-stakes, or unfamiliar work and routes to eight unknown-finding techniques across pre-implementation, implementation, and post-implementation.",
+  "author": {
+    "name": "oso95",
+    "url": "https://github.com/oso95"
+  },
+  "homepage": "https://github.com/oso95/finding-unknowns",
+  "repository": "https://github.com/oso95/finding-unknowns",
+  "license": "MIT",
+  "keywords": ["unknowns", "planning", "requirements", "prompting", "agentic-coding", "blindspot", "interview", "prototyping"]
+}

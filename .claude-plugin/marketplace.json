@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "finding-unknowns",
+  "description": "The map is not the territory: a skill for discovering your unknowns before, during, and after implementation.",
+  "owner": {
+    "name": "oso95",
+    "url": "https://github.com/oso95"
+  },
+  "plugins": [
+    {
+      "name": "finding-unknowns",
+      "description": "Closes the gap between what you asked for and what the work actually requires. Routes to eight techniques across three phases: blindspot pass, brainstorm & prototype, interview, reference code, implementation plan, implementation notes, pitch & explainer, and quiz.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
